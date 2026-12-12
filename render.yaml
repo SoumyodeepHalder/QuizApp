@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: quiz-app
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: bash build.sh
+    startCommand: cd backend && gunicorn config.wsgi --workers 1 --threads 4 --timeout 60
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
